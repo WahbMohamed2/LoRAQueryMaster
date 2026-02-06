@@ -2,7 +2,7 @@
 
 A comprehensive exploration of transformer-based models for classifying query titles into 7 domain categories.
 
-## 📊 Problem Overview
+## Problem Overview
 
 **Task**: Multi-class text classification  
 **Dataset**: 3,845 training samples, 1,649 test samples  
@@ -20,7 +20,7 @@ Other:         125 samples (3.3%)
 Misc:           76 samples (2.0%)
 ```
 
-## 🧪 Experiments & Results
+## Experiments & Results
 
 ### Evolution of Approaches
 
@@ -40,7 +40,7 @@ Misc:           76 samples (2.0%)
 3. **Ensemble**: 3-model ensemble provided consistent ~72% accuracy with lower variance (±0.004)
 4. **Model Choice**: RoBERTa significantly outperformed DistilBERT and DeBERTa for this task
 
-## 🏆 Final Solution: RoBERTa Ensemble
+## Final Solution: RoBERTa Ensemble
 
 ### Architecture
 - **Base Model**: `roberta-base` (124M parameters)
@@ -80,7 +80,7 @@ WEIGHT_DECAY = 0.01    # L2 regularization
 - Consistent performance across seeds
 - Total training time: ~8-10 minutes on Tesla P100
 
-## 📁 Files
+## Files
 
 ```
 ├── ensemble_roberta.py          # Final ensemble solution
@@ -93,7 +93,7 @@ WEIGHT_DECAY = 0.01    # L2 regularization
 └── submission.csv               # Final predictions
 ```
 
-## 🚀 Usage
+## Usage
 
 ### Training the Ensemble
 ```bash
@@ -111,7 +111,7 @@ python optimized_roberta.py
 - `submission_model_123.csv` - Individual model predictions (seed=123)
 - `submission_model_456.csv` - Individual model predictions (seed=456)
 
-## 📈 Prediction Distribution
+## Prediction Distribution
 
 **Ensemble Output:**
 ```
@@ -129,21 +129,21 @@ Misc:           0 predictions (0.0%)
 - Predictions roughly align with training distribution
 - Techniques class is slightly over-predicted
 
-## 💡 Lessons Learned
+## Lessons Learned
 
 ### What Worked
-1. ✅ **Ensemble averaging** - Reduced variance and improved robustness
-2. ✅ **Longer sequences** (192 vs 128 tokens) - Captured more context
-3. ✅ **Lower learning rate** (1e-5) - More stable convergence
-4. ✅ **Full fine-tuning** - Simpler and as effective as LoRA for small datasets
+1.  **Ensemble averaging** - Reduced variance and improved robustness
+2.  **Longer sequences** (192 vs 128 tokens) - Captured more context
+3.  **Lower learning rate** (1e-5) - More stable convergence
+4.  **Full fine-tuning** - Simpler and as effective as LoRA for small datasets
 
 ### What Didn't Work
-1. ❌ **Aggressive class weighting** - Hurt overall accuracy despite helping rare classes
-2. ❌ **DeBERTa-v3** - Architecture incompatibility with LoRA config
-3. ❌ **LoRA on small datasets** - No clear benefit over full fine-tuning
-4. ❌ **Very long training** (10+ epochs) - Led to overfitting
+1.  **Aggressive class weighting** - Hurt overall accuracy despite helping rare classes
+2.  **DeBERTa-v3** - Architecture incompatibility with LoRA config
+3.  **LoRA on small datasets** - No clear benefit over full fine-tuning
+4.  **Very long training** (10+ epochs) - Led to overfitting
 
-## 🔧 Hyperparameter Sensitivity
+##  Hyperparameter Sensitivity
 
 **Learning Rate Impact:**
 - `3e-4`: Too high, unstable training
@@ -157,10 +157,10 @@ Misc:           0 predictions (0.0%)
 
 **Training Epochs:**
 - `4 epochs`: Underfitting
-- `8 epochs`: Sweet spot ✅
+- `8 epochs`: Sweet spot 
 - `12+ epochs`: Overfitting begins
 
-## 🎯 Future Improvements
+## Future Improvements
 
 To potentially break 75-80% accuracy:
 
@@ -187,7 +187,7 @@ To potentially break 75-80% accuracy:
    - Experiment with domain-specific models
    - Test newer models like `deberta-v3-large`
 
-## 📊 Performance Analysis
+## Performance Analysis
 
 ### Strengths
 - Strong performance on majority classes (Techniques, Tools, Career)
@@ -199,7 +199,7 @@ To potentially break 75-80% accuracy:
 - Slight overfitting in later epochs
 - Class imbalance not fully addressed
 
-## 🛠️ Technical Stack
+## Technical Stack
 
 - **Framework**: PyTorch + HuggingFace Transformers
 - **Models**: RoBERTa-base
@@ -210,7 +210,7 @@ To potentially break 75-80% accuracy:
   - `sklearn` (metrics, preprocessing)
   - `pandas` (data handling)
 
-## 📝 Conclusion
+## Conclusion
 
 The **RoBERTa ensemble** approach achieved **71.8% validation accuracy** with consistent performance across three different random seeds. While this didn't break the 80% target, the ensemble methodology proved robust and reliable.
 
@@ -224,6 +224,6 @@ The systematic exploration of different architectures, training strategies, and 
 
 ---
 
-**Author**: Query Domain Classification Project  
+**Author**: Wahb Mohamed  
 **Last Updated**: February 2026  
 **Hardware**: Kaggle Notebooks (Tesla P100)
